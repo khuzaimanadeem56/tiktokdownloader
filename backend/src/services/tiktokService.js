@@ -38,7 +38,7 @@ async function fetchByteRange(url, start, end) {
       Range: `bytes=${start}-${end}`,
     },
     responseType: 'arraybuffer',
-    timeout: 4500,
+    timeout: 2500,
     maxRedirects: 5,
     validateStatus: () => true,
   })
