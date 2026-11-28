@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAFAFB;
+    color: #18181b;
+  }
+
+  html.dark {
+    background-color: #09090B;
+    color: #f4f4f5;
+  }
+
+  body {
+    background-color: #FAFAFB;
+    color: #18181b;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #09090B;
+    color: #f4f4f5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00F2EA;
+    outline-offset: 2px;
+  }
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* Custom responsive ClipSaver gradient scrollbar (Desktop, Tablet, Mobile) */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAFB;
+}
+
+.dark ::-webkit-scrollbar-track,
+html.dark::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00C8C2 0%, #FF0050 100%);
+  border-radius: 9999px;
+  border: 2px solid #FAFAFB;
+}
+
+.dark ::-webkit-scrollbar-thumb,
+html.dark::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00F2EA 0%, #FF0050 100%);
+  border: 2px solid #09090B;
+}
+
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00B5AF 0%, #E10048 100%);
+    border: 1px solid #FAFAFB;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover,
+  html.dark::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #2BFFF8 0%, #FF246A 100%);
+    border: 1px solid #09090B;
+  }
+}
+
+/* Tablet, Mobile & touch screens: hide grey OS overlay scrollbar and show ClipSaver gradient indicator */
+@media (max-width: 1024px), (pointer: coarse) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.mobile-scroll-indicator {
+  display: none;
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .mobile-scroll-indicator {
+    display: block;
+  }
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox desktop fallback without overriding WebKit gradient scrollbars in Chrome/Edge */
+@supports not selector(::-webkit-scrollbar) {
+  @media (min-width: 1025px) and (pointer: fine) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #00C8C2 #FAFAFB;
+    }
+
+    html.dark {
+      scrollbar-width: thin;
+      scrollbar-color: #FF0050 #09090B;
+    }
+  }
+}

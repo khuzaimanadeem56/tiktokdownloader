@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="450" viewBox="0 0 360 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="360" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0.2" cy="0.2" r="0.65">
+      <stop offset="0%" stop-color="#00F2EA" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#00F2EA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.85" cy="0.82" r="0.6">
+      <stop offset="0%" stop-color="#FF0050" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FF0050" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00F2EA"/>
+      <stop offset="100%" stop-color="#FF0050"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="450" rx="20" fill="url(#bg)"/>
+  <rect width="360" height="450" rx="20" fill="url(#glowCyan)"/>
+  <rect width="360" height="450" rx="20" fill="url(#glowPink)"/>
+  <rect x="28" y="28" width="110" height="32" rx="10" fill="#09090B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <text x="83" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700">1080p MP4</text>
+  <circle cx="180" cy="205" r="46" fill="#09090B" fill-opacity="0.68" stroke="url(#accent)" stroke-width="3"/>
+  <path d="M168 186L202 205L168 224V186Z" fill="#FFFFFF"/>
+  <rect x="28" y="330" width="210" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="28" y="356" width="150" height="10" rx="5" fill="#CBD5E1" fill-opacity="0.65"/>
+  <rect x="28" y="392" width="304" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="28" y="392" width="195" height="6" rx="3" fill="url(#accent)"/>
+</svg>
